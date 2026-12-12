@@ -1,0 +1,46 @@
+project:
+  type: default
+  output-dir: output
+  render:
+    - "**/*.qmd"
+
+lang: ja
+
+filters:
+  - filters/pdf-table-header-bold.lua
+  - quarto
+  - filters/pdf-inline-code-background.lua
+  # - filters/pdf-table-borders.lua
+  - filters/pdf-table-row-colors.lua
+  - filters/pdf-project-fonts.lua
+
+format:
+  html:
+    number-sections: true
+  pdf:
+    fontsize: 10pt
+    pdf-engine: xelatex
+    documentclass: bxjsarticle
+    number-sections: true
+    classoption:
+      - a4paper
+      - xelatex
+      - ja=standard
+      - twoside
+    include-in-header:
+      text: |
+        \usepackage{makeidx}
+        \makeindex
+        \renewcommand{\indexname}{索引}
+        \usepackage{colortbl}
+        \definecolor{tableStripe}{HTML}{F0F8FF}
+        \definecolor{headerAccent}{HTML}{2F5496}
+        \usepackage{graphicx}
+        \usepackage{fvextra}
+        \DefineVerbatimEnvironment{Highlighting}{Verbatim}{ commandchars=\\\{\}, breaklines=true, breakanywhere=true }
+        \usepackage{float}
+        \floatplacement{figure}{H}
+        \geometry{top=15mm,bottom=15mm,left=20mm,right=20mm}
+execute:
+  echo: false
+  cache: true

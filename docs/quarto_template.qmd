@@ -1,0 +1,13 @@
+---
+title: "Androidアプリ開発"
+author: "福岡職業能力開発促進センター"
+date: today
+lang: ja
+toc: true
+---
+
+<!-- 目次は Quarto の toc: true で自動生成 -->
+
+\newpage
+
+# Android 概要資料
