@@ -1,0 +1,48 @@
+# このファイルを deploy.yml にコピーすると GitHub Actions ワークフローとして有効になります。
+
+# push時にQuartoで成果物を生成し、共有フォルダーへ配置する。
+name: Archive output
+on:
+  push:
+jobs:
+  archive:
+    # 共有フォルダーにアクセスできるWindowsセルフホストランナーで実行する。
+    runs-on: [self-hosted, Windows, X64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Quartoプロジェクトをレンダリングし、outputディレクトリに成果物を生成する。
+      - name: Render PDF
+        run: quarto render
+
+      - name: Archive Quarto Rendered Output
+        shell: powershell
+        env:
+          # 出力先フォルダーを作成する基準パス。
+          OUTPUT_DEST: '\\HOST_NAME\91 GitHubリポジトリ\work-motonaga\
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:OUTPUT_DEST)) { throw "OUTPUT_DEST is not set" }
+          if ([string]::IsNullOrWhiteSpace($env:GITHUB_REPOSITORY)) { throw "GITHUB_REPOSITORY is not set" }
+          # ディレクトリ構造：work-motonaga/{リポジトリ名}/output
+          $repositoryName = ($env:GITHUB_REPOSITORY -split '/')[-1]
+          $repositoryDest = Join-Path -Path $env:OUTPUT_DEST -ChildPath $repositoryName
+          $dest = Join-Path -Path $repositoryDest -ChildPath 'output'
+          if (-not (Test-Path -LiteralPath output -PathType Container)) { throw "Output directory not found" }
+          if (-not (Test-Path -LiteralPath $repositoryDest -PathType Container)) {
+            New-Item -ItemType Directory -Path $repositoryDest -Force | Out-Null
+          }
+          # 出力先がなければ作成し、既存の場合は中身を削除してから成果物をコピーする。
+          if (Test-Path -LiteralPath $dest -PathType Container) {
+            Get-ChildItem -LiteralPath $dest -Force | Remove-Item -Recurse -Force
+          } elseif (Test-Path -LiteralPath $dest) {
+            throw "Output destination exists but is not a directory: $dest"
+          } else {
+            New-Item -ItemType Directory -Path $dest -Force | Out-Null
+          }
+          # /MIRでoutputと同じ内容にする。Robocopyの終了コード8以上は失敗として扱う。
+          robocopy output $dest /MIR
+          $robocopyExitCode = $LASTEXITCODE
+          if ($robocopyExitCode -ge 8) { throw "Robocopy failed with exit code $robocopyExitCode" }
+          exit 0

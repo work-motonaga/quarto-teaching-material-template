@@ -134,4 +134,5 @@ GitHub リポジトリに push すると、手元のパソコンで PDF を自�
 
 設定手順は https://qiita.com/h_tyokinuhata/items/7a9297f75d0513572f4a を参照してください。
 
-設定ファイルは `.github/workflows/deploy.yml` を参照してください。
+設定のひな形は `.github/workflows/deploy.yml.example` を参照してください。
+GitHub Actions を有効にする場合は、このファイルを `.github/workflows/deploy.yml` にコピーし、`REPO_DEST` と `OUTPUT_DEST` を配置先に合わせて変更してください。
