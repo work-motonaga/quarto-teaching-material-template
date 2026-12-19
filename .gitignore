@@ -1,11 +1,11 @@
-.venv/
-.quarto/
-.workspaces/
-
-**/*_files/
+/.quarto/
 **/*.quarto_ipynb
-
+/output/
+/output-instructor/
+**/__pycache__/
+**/*_files/
 **/*.html
+**/*.pdf
 **/*.tex
 **/*.log
 **/*.aux
@@ -13,7 +13,3 @@
 **/*.idx
 **/*.ilg
 **/*.ind
-
-/output/
-
-/.quarto/

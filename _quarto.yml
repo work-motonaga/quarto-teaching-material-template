@@ -1,12 +1,21 @@
 project:
   type: default
   output-dir: output
+  # レンダリングするパスの指定
   render:
     - "**/*.qmd"
+    # 逆にレンダリングから除外したいパスの指定
+    # 先頭に ! をつけるとレンダリングから除外される
+    - "!12_研修教材/ゴミ箱/"
+    - "!output/"
+    - "!output-instructor/"
+    - "!docs/quarto_template.qmd"
 
 lang: ja
 
 filters:
+  - at: pre-ast
+    path: filters/instructor-callouts.lua
   - filters/pdf-table-header-bold.lua
   - quarto
   - filters/pdf-inline-code-background.lua
@@ -35,6 +44,7 @@ format:
         \usepackage{colortbl}
         \definecolor{tableStripe}{HTML}{F0F8FF}
         \definecolor{headerAccent}{HTML}{2F5496}
+        \usepackage[most]{tcolorbox}
         \usepackage{graphicx}
         \usepackage{fvextra}
         \DefineVerbatimEnvironment{Highlighting}{Verbatim}{ commandchars=\\\{\}, breaklines=true, breakanywhere=true }

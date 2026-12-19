@@ -1,0 +1,14 @@
+# 通常の _quarto.yml をベースに、指導員向け補足を含めてレンダリングするための設定ファイル
+# `quarto render --profile instructor` でこの設定を使用してレンダリングできる。
+project:
+  output-dir: output-instructor
+
+show-instructor-callouts: true
+
+# 指導員向けのコールアウトを使用することで、
+# PDF 出力したときに受講者向けの PDF には表示されない補足情報を記述することができます。
+
+# callout (コールアウト) とは、特定の注意点や補足情報を強調して表示するためのブロックです。
+# 通常、コールアウトは `::: {.callout-note} ... 内容 ...  :::` のように記述します。
+# 指導員向けのコールアウトは、
+# `::: {.callout-note .inst title="指導員向けの補足"} ... 内容 ... :::` のように記述します。
