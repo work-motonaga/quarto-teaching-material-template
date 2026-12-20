@@ -22,9 +22,11 @@ jobs:
           $ErrorActionPreference = 'Stop'
           if ([string]::IsNullOrWhiteSpace($env:OUTPUT_DEST)) { throw "OUTPUT_DEST is not set" }
           if ([string]::IsNullOrWhiteSpace($env:GITHUB_REPOSITORY)) { throw "GITHUB_REPOSITORY is not set" }
-          # ディレクトリ構造：work-motonaga/{リポジトリ名}/repository
+          if ([string]::IsNullOrWhiteSpace($env:GITHUB_REF_NAME)) { throw "GITHUB_REF_NAME is not set" }
+          # ディレクトリ構造：work-motonaga/{リポジトリ名}_{ブランチ名}/repository
           $repositoryName = ($env:GITHUB_REPOSITORY -split '/')[-1]
-          $repositoryDest = Join-Path -Path $env:OUTPUT_DEST -ChildPath $repositoryName
+          $branchName = $env:GITHUB_REF_NAME -replace '/', '_'
+          $repositoryDest = Join-Path -Path $env:OUTPUT_DEST -ChildPath "${repositoryName}_${branchName}"
           $dest = Join-Path -Path $repositoryDest -ChildPath 'repository'
           if (-not (Test-Path -LiteralPath $env:GITHUB_WORKSPACE -PathType Container)) { throw "Repository workspace not found" }
           if (-not (Test-Path -LiteralPath $repositoryDest -PathType Container)) {
