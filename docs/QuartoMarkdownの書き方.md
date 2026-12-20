@@ -11,24 +11,110 @@
 
 途中で改ページいれてほしくない部分
 
-```markdown
+\```{=latex}
+\end{minipage}
+\begin{minipage}{\textwidth}
+\```
+
+途中で改ページいれてほしくない部分
+
 \```{=latex}
 \end{minipage}
 \```
 ```
 
-### 2段組みの例
+### 2段組み
+
+#### 単純に左右に並べたいだけ (Quarto Markdown 記法)
 
 ```markdown
-::::: {layout-ncol="2"}
+::::::: {layout="[48,-4,48]"}
 ::: {#col-left}
-![](../media/06_event/paste-75.png){width="80%"}
+左の段に表示したい内容
 :::
 
 ::: {#col-right}
-![](../media/06_event/paste-76.png){width="80%"}
+右の段に表示したい内容
+:::
+:::::::
+```
+
+#### 先ほどの段組みの中に画像を入れたいとき (Quarto Markdown + LaTeX)
+
+画像を `![キャプション](ファイルパス)` の形式で挿入すると、図表番号が正しく振られません。
+
+かといって、キャプションを画像の下に書いたとしても、改行が崩れてしまいました。
+
+そこで、PDF 出力のときに正しく表示されるように TeX を使って画像とキャプションを配置しています。
+
+コードブロック中の` \``` ` の `\` は入力しないようにしてください。
+
+```markdown
+::::::: {layout="[60,-4,36]"}
+::: {#col-left}
+左の段に表示したい内容
+:::
+
+::::: {#col-right}
+::: {.content-visible unless-format="pdf"}
+<!-- HTML 向け表示 -->
+![完成イメージ](images/paste-2.drawio.png){width="100%"}
+:::
+
+::: {.content-visible when-format="pdf"}
+<!-- PDF 向け表示 -->
+\```{=latex}
+% 画像とラベル全体の上端を左列の上端に合わせる
+\raisebox{-\height}{%
+% 画像とラベルを中央揃えで縦に配置する
+\shortstack[c]{%
+% 画像の幅をセル幅いっぱいにする
+\includegraphics[width=\linewidth]{images/paste-2.drawio.png}\\
+完成イメージ  % キャプション
+}}
+\```
 :::
 :::::
+:::::::
+```
+
+#### 手順書など、1ページまるまる段組みを設定したいとき (LaTeX 記法)
+
+コードブロック中の` \``` ` の `\` は入力しないようにしてください。
+
+```markdown
+\```{=latex}
+% 線の太さ。`0pt` では線が表示されない。
+\setlength{\columnseprule}{0.4pt}
+% 左右の段の間隔の設定
+\setlength{\columnsep}{12pt}
+% 各段の内容を上詰めにする
+\raggedcolumns
+% 2段組にする
+\begin{multicols}{2}
+\```
+
+1.  ホーム画面で下から上にスワイプする
+
+    ![](images/paste-14.drawio.png){width="75%"}
+
+<!-- 段組み中で改ページを入れたい場合は \columnbreak を使う -->
+
+\columnbreak
+
+2.  歯車マークの "Settings" をタップする
+
+    ![](images/paste-15.drawio.png){width="75%"}
+
+\```{=latex}
+% 段組みを終了する
+\end{multicols}
+% 線の太さをリセット
+\setlength{\columnseprule}{0pt}
+% 左右の段の間隔をリセット
+\setlength{\columnsep}{0pt}
+\```
+
 ```
 
 ### 索引キーワードを設定する
@@ -93,7 +179,7 @@ Java と Kotlin でアプリを開発します。\index{java@Java}\index{kotlin@
 		<th>設定名</th>
 	</tr>
 	<tr>
-		<td><img src="../media/05_layout/image103.png" style="width: 2cm;"></td>
+		<td><img src="../textbook/images/05_layout/image103.png" style="width: 2cm;"></td>
 		<td>Fixed（固定）</td>
 	</tr>
 </table>
@@ -105,19 +191,17 @@ Java と Kotlin でアプリを開発します。\index{java@Java}\index{kotlin@
 画像は `![キャプション](ファイルパス)` で挿入します。
 
 ```markdown
-![最初のスマートフォン](../media/wiki-commons/T-Mobile_G1_launch_event_2.jpg){width="10cm"}
+![最初のスマートフォン](../textbook/images/wiki-commons/T-Mobile_G1_launch_event_2.jpg)
 ```
 
 PDF 出力すると、キャプションは画像の下に表示されます。
 
 ### 画像の大きさ
 
-画像の後ろの `{}` に `width` または `height` を指定します。教科書では `cm` のような長さや `%` を使っています。
+画像の後ろの `{}` に `width` または `height` をパーセント指定します。
 
 ```markdown
-![Android ロゴ](../media/wiki-commons/Android_logo_2019_(stacked).png){height="3cm"}
-![](../media/01_abstract/paste-46.png){width="10cm"}
-![](../media/05_layout/paste-62.png){width="50%"}
+![](../textbook/images/05_layout/paste-62.png){width="50%"}
 ```
 
 ### 画像の出典
@@ -125,7 +209,7 @@ PDF 出力すると、キャプションは画像の下に表示されます。
 外部から入手した画像には、本文中に出典を書き、必要に応じて脚注に URL やライセンスを記載します。
 
 ```markdown
-![最初のスマートフォン](../media/wiki-commons/T-Mobile_G1_launch_event_2.jpg){width="10cm"}
+![最初のスマートフォン](../textbook/images/wiki-commons/T-Mobile_G1_launch_event_2.jpg){width="50%"}
 
 画像出典: Michael Oryl, "T-Mobile G1 launch event 2.jpg", Wikimedia Commons[^image1]
 
